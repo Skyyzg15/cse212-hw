@@ -6,14 +6,25 @@ public static class Arrays
     /// integer greater than 0.
     /// </summary>
     /// <returns>array of doubles that are the multiples of the supplied number</returns>
-    public static double[] MultiplesOf(double number, int length)
+    public static double[] MultiplesOf(double startNumber, int count)
     {
         // TODO Problem 1 Start
         // Remember: Using comments in your program, write down your process for solving this problem
         // step by step before you write the code. The plan should be clear enough that it could
         // be implemented by another person.
 
-        return []; // replace this return statement with your own
+        //step 1: Create an array 'count' to hold the multiples.
+        //step 2: Loop 'count' times.
+        //step 3: Calculate the multiple of each index and assing it.
+        //step4: Return the completed array.
+
+        double[] results = new double[count];
+
+        for(int i = 0; i < count; i++){
+            results[i] = startNumber * (i + 1);
+        }
+
+        return results; // replace this return statement with your own
     }
 
     /// <summary>
@@ -29,5 +40,21 @@ public static class Arrays
         // Remember: Using comments in your program, write down your process for solving this problem
         // step by step before you write the code. The plan should be clear enough that it could
         // be implemented by another person.
+
+        //step 1: Handle cases where amount might be larger than data.Count.
+        amount = amount % data.Count;
+        if (amount == 0) return;
+
+        //step 2: Calculate the index where the rotation split happens.
+        int splitIndex = data.Count - amount;
+
+        //step 3: Get the elements that will wrap around to the front (the tail).
+        List<int> tail = data.GetRange(splitIndex, amount);
+
+        //step 4: Remove those elements from their original position to the end.
+        data.RemoveRange(splitIndex, amount);
+        
+        //step 5: Insert the extracted tail elements at the very beginning(index 0).
+        data.InsertRange(0, tail);
     }
 }
