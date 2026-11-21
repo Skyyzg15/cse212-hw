@@ -22,7 +22,27 @@ public static class SetsAndMaps
     public static string[] FindPairs(string[] words)
     {
         // TODO Problem 1 - ADD YOUR CODE HERE
-        return [];
+        var seen = new HashSet<string>();
+        var pairs = new List<string>();
+
+        foreach (string word in words)
+
+        if (word[0] == word[1])
+            {
+                continue;
+            }
+        
+        string reverse= $"{ words[1]}{words[0]}";
+
+        if (seen.Contains(reverse))
+          {
+             pairs.Add($"{words} & {reverse}");
+          }
+        else
+          {
+              seen.Add($"{words}");
+          }
+        return pairs.ToArray();
     }
 
     /// <summary>
