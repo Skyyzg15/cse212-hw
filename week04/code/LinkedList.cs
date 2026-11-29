@@ -33,6 +33,21 @@ public class LinkedList : IEnumerable<int>
     public void InsertTail(int value)
     {
         // TODO Problem 1
+        // Create new node 
+        Node newNode = new(value);
+        // If the list is empty, then point both head and tail 
+        if (_tail is null)
+        {
+            _tail = newNode;
+            _head = newNode;
+        }
+
+        else
+        {
+            newNode.Prev = _tail; // Connect the previous tail to the new node
+            _tail.Next = newNode; // Connect new node to the previous tail
+            _tail = newNode; // Update the tail to point to the new node 
+        }
     }
 
 
@@ -65,7 +80,20 @@ public class LinkedList : IEnumerable<int>
     public void RemoveTail()
     {
         // TODO Problem 2
-    }
+         if (_tail == _head)
+        {
+            _tail = null;
+            _head = null;
+        }
+        // If the list has more than one item in it, then only the head
+        // will be affected.
+        else if (_tail is not null)
+        {
+            _tail.Prev!.Next = null; // Disconnect the second node from the first node
+            _tail = _tail.Prev; // Update the head to point to the second node
+        }
+     }
+
 
     /// <summary>
     /// Insert 'newValue' after the first occurrence of 'value' in the linked list.
