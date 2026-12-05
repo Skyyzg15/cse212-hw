@@ -15,7 +15,7 @@ public static class Recursion
     public static int SumSquaresRecursive(int n)
     {
         // TODO Start Problem 1
-        // If the value of n is less than or equal to 0, this must be return 0, resulting as the base case to stop the recursion.
+        // If the value of n is less than or equal to 0 this must be return 0, resulting as the base case to stop the recursion.
         if (n  <= 0)
           { 
             return 0;
@@ -55,6 +55,7 @@ public static class Recursion
             return;
         }
 
+        // Recursive Case
         for (int i = 0; i < letters.Length; i++)
         {
             string remainingLetters = letters.Remove(i, 1);
