@@ -80,7 +80,7 @@ public class LinkedList : IEnumerable<int>
     public void RemoveTail()
     {
         // TODO Problem 2
-         if (_tail == _head)
+        if (_tail == _head)
         {
             _tail = null;
             _head = null;
